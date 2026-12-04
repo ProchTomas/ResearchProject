@@ -156,4 +156,19 @@ This, together with simple maximisation over $\Sigma$, gives
  \hat{\mat{P}}_{t} = \mat{G}_{z,t}^{-\top}\mat{G}_{zy,t}^{\top},\hspace*{2ex}
    \hat{\mat{\Sigma}}_{t}=\Delta_{t}\mat{\Lambda}_{t} \mbox{ with }   \mat{\Lambda}_{t} = \mat{G}_{y,t}\mat{G}_{y,t}^{\top}.
 \end{equation}
-The update $\mat{G}_{t-1}\rightarrow^{(y_{t}^{\top}\ z_{t}^{\top})} \mat{G}_{t}$ equivalent to (\ref{e:VdecompositiontoG}) involves one, numerically stable, orthogonal rotation, \cite{Bir:77}. Moreover, it allows simple evaluations of determinants as products of diagonal entries of square root factors, $|\mat{V}_{z,t}|=\prod_{k=1}^{\rho}G_{kk,z,t}^{2}$ and $|\mat{\Lambda}_{t}|=\prod_{k=1}^{N}G^{2}_{kk,y,t}$. They are needed whenever the denominator $J(\cdot)$ (\ref{e:likelihooddef}) is used, see Secs.\ \ref{s:SE} and \ref{s:forgetting}. 
+The update $\mat{G}_{t-1}\rightarrow^{(y_{t}^{\top}\ z_{t}^{\top})} \mat{G}_{t}$ equivalent to (\ref{e:VdecompositiontoG}) involves one, numerically stable, orthogonal rotation, \cite{Bir:77}. Moreover, it allows simple evaluations of determinants as products of diagonal entries of square root factors, $|\mat{V}_{z,t}|=\prod_{k=1}^{\rho}G_{kk,z,t}^{2}$ and $|\mat{\Lambda}_{t}|=\prod_{k=1}^{N}G^{2}_{kk,y,t}$. They are needed whenever the denominator $J(\cdot)$ (\ref{e:likelihooddef}) is used, see Secs.\ \ref{s:SE} and \ref{s:forgetting}.
+
+\bl{The point prediction $\hat{\mat{P}}^{\top}_{t-1}z_{t}$ enters the design only through the mean
+of the induced return density, and a regression trained on a short effective sample need not be
+worth using at its face value. We therefore pass it through a calibration factor estimated from the
+realised pairs available before the decision,}
+\begin{equation}\label{e:shrink}
+\mu_{t-1}=\kappa_{t}\hat{\mat{P}}^{\top}_{t-1}z_{t},\qquad
+\kappa_{t}=\mathrm{clip}\!\left[\frac{\sum_{\tau<t}y^{\top}_{\tau}\hat{y}_{\tau}}
+{\sum_{\tau<t}\hat{y}^{\top}_{\tau}\hat{y}_{\tau}},\,0,\,1\right],
+\end{equation}
+\bl{with $\hat y_{\tau}=\hat{\mat{P}}^{\top}_{\tau-1}z_{\tau}$. The factor is the least-squares
+rescaling of the predictor on past data only, so (\ref{e:shrink}) is causal and adds no parameter: a
+predictor that has tracked the returns keeps $\kappa_{t}\approx1$, while one whose errors are no
+smaller than the returns is driven to $\kappa_{t}=0$ and leaves the decision to
+$\hat{\mat{\Sigma}}_{t-1}$. Sec.~\ref{s:experiments} reports which happens on market data.} 
