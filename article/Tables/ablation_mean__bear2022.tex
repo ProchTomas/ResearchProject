@@ -1,0 +1,16 @@
+\begin{table*}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\hline
+strategy & total return & ann. return & ann. vol. & Sharpe (ann.) & max DD & Calmar & turnover/day & cost paid \\
+\hline
+FPD, aggregate ideal & 1.500 & 22.3\% & 24.1\% & 0.96 & -26.3\% & 0.94 & 1.5\% & 1.5\% \\
+FPD, $\mu=0.7$ & 1.379 & 17.3\% & 23.8\% & 0.79 & -27.5\% & 0.70 & 1.5\% & 1.5\% \\
+Risk-Averse (RA), submitted & 1.373 & 17.0\% & 24.3\% & 0.77 & -28.2\% & 0.68 & 10.7\% & 10.7\% \\
+\hline
+\end{tabular}
+\caption{Ablation study: each row removes or replaces one component of the Risk-Averse policy (mean over 100 portfolios).}
+\label{tab:ablation__bear2022}
+\end{table*}

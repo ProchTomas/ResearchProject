@@ -1,0 +1,47 @@
+\begin{table*}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\hline
+ideal & $n$ & $\omega^{\ast}$ median & $\omega^{\ast}<0$ & mean max $a_{i}$ & total return & Sharpe (ann.) & max DD & turnover/day \\
+\hline
+shrunk, $\mat{D}_{ii}=c/(2|\Delta a_{i}|)$, L1 match & 200 & +0.00e+00 & 22\% & 0.386 & 1.260 & +0.68 & -21.0\% & 1.5\% \\
+shrunk forecast, $\mat{D}\times10$ & 200 & +0.00e+00 & 22\% & 0.386 & 1.259 & +0.68 & -21.0\% & 1.6\% \\
+shrunk forecast, $\mat{D}\times10^{2}$ & 200 & +0.00e+00 & 22\% & 0.386 & 1.259 & +0.68 & -21.0\% & 1.6\% \\
+shrunk forecast, $\mat{D}\times10^{3}$ & 200 & +0.00e+00 & 22\% & 0.386 & 1.259 & +0.68 & -21.0\% & 1.5\% \\
+shrunk forecast, $\mat{D}\times10^{4}$ & 200 & +0.00e+00 & 22\% & 0.380 & 1.258 & +0.68 & -21.0\% & 1.4\% \\
+shrunk forecast, $\mat{D}\times10^{5}$ & 200 & +0.00e+00 & 22\% & 0.323 & 1.268 & +0.70 & -21.2\% & 1.4\% \\
+shrunk forecast, $\mat{D}\times10^{6}$ & 200 & +0.00e+00 & 22\% & 0.164 & 1.224 & +0.60 & -24.3\% & 1.5\% \\
+shrunk, $\mat{D}=10^{-3}/\sigma_{I}^{2}$ & 200 & +0.00e+00 & 22\% & 0.386 & 1.259 & +0.68 & -21.0\% & 1.5\% \\
+shrunk, $\mat{D}=10^{-2}/\sigma_{I}^{2}$ & 200 & +0.00e+00 & 22\% & 0.378 & 1.260 & +0.68 & -21.0\% & 1.4\% \\
+shrunk, $\mat{D}=10^{-1}/\sigma_{I}^{2}$ & 200 & +0.00e+00 & 22\% & 0.310 & 1.261 & +0.69 & -21.5\% & 1.4\% \\
+frozen barrier, held, forecast shrunk & 200 & +0.00e+00 & 22\% & 0.386 & 1.259 & +0.68 & -21.0\% & 1.6\% \\
+shrunk forecast, $[\mathbf{1}^{\top}\hat{\mat{\Sigma}}^{-1}\mathbf{1}]^{-1}$ & 200 & +0.00e+00 & 22\% & 0.386 & 1.259 & +0.68 & -21.0\% & 1.6\% \\
+shrunk forecast, $\min_{\Omega_{BE}}$ & 200 & +0.00e+00 & 22\% & 0.386 & 1.259 & +0.68 & -21.0\% & 1.6\% \\
+shrunk forecast, $\max_{i}\hat{\mat{\Sigma}}_{ii}$ & 200 & +0.00e+00 & 22\% & 0.386 & 1.259 & +0.68 & -21.0\% & 1.6\% \\
+frozen barrier, $\sigma_{I}$ = held portfolio & 200 & -2.02e-04 & 51\% & 0.365 & 0.979 & -0.01 & -30.6\% & 26.6\% \\
+frozen barrier, $\sigma_{I}^{2}=[\mathbf{1}^{\top}\hat{\mat{\Sigma}}^{-1}\mathbf{1}]^{-1}$ & 200 & -1.96e-04 & 51\% & 0.365 & 0.980 & -0.01 & -30.5\% & 26.5\% \\
+frozen barrier, $\min_{\Omega_{BE}}a^{\top}\hat{\mat{\Sigma}}a$ & 200 & -2.00e-04 & 51\% & 0.365 & 0.980 & -0.01 & -30.6\% & 26.6\% \\
+frozen barrier, $\sigma_{I}^{2}=\max_{i}\hat{\mat{\Sigma}}_{ii}$ & 200 & -1.77e-04 & 51\% & 0.364 & 0.966 & -0.05 & -31.2\% & 28.2\% \\
+aggregate, $\sigma_{I}$ = held portfolio & 200 & -1.90e-04 & 51\% & 0.113 & 1.261 & +0.64 & -27.3\% & 2.6\% \\
+aggregate, $\sigma_{I}$ = $15\%$, barrier & 200 & -1.70e-04 & 51\% & 0.365 & 0.997 & +0.04 & -29.8\% & 24.8\% \\
+aggregate, $\sigma_{I}$ = $15\%$, no barrier & 200 & -1.70e-04 & 51\% & 0.366 & 1.016 & +0.09 & -29.0\% & 22.9\% \\
+aggregate, $15\%$, square-root recursion & 100 & -1.93e-04 & 51\% & 0.357 & 1.029 & +0.13 & -28.6\% & 22.9\% \\
+aggregate, $\omega$ on $\mathbb{R}^{N}$ & 100 & +5.16e-08 & 49\% & 0.392 & 0.815 & -0.47 & -36.7\% & 48.5\% \\
+aggregate, $\sigma_{I}$ = $8\%$ & 100 & -1.25e-04 & 50\% & 0.363 & 1.099 & +0.30 & -26.0\% & 16.3\% \\
+aggregate, $\sigma_{I}$ = $25\%$ & 100 & -2.14e-04 & 51\% & 0.346 & 0.944 & -0.10 & -32.0\% & 31.3\% \\
+aggregate, $\sigma_{I}$ = $40\%$ & 100 & -2.12e-04 & 51\% & 0.189 & 1.204 & +0.51 & -28.9\% & 11.0\% \\
+asset-by-asset ideal, $\Omega_{BE}$, same solver & 200 & +1.02e-03 & 0\% & 0.606 & 0.581 & -0.83 & -58.0\% & 75.8\% \\
+tilt ideal, $\Omega_{BE}$, same solver & 100 & +0.00e+00 & 0\% & 0.707 & 0.571 & -0.69 & -63.9\% & 77.5\% \\
+asset-by-asset ideal, $\Omega_{BE}$, recursion & 200 & +1.02e-03 & 0\% & 0.597 & 0.561 & -0.87 & -58.8\% & 80.4\% \\
+RA, bound $\omega_{\max}=10^{3}$ (submitted) & 200 & +1.00e+03 & 0\% & 0.388 & 1.114 & +0.34 & -25.5\% & 14.9\% \\
+Equal-weight, rebalanced & 200 & -- & -- & -- & 1.273 & +0.66 & -27.1\% & 1.6\% \\
+Equal-weight, buy \& hold & 200 & -- & -- & -- & 1.357 & +0.77 & -28.8\% & 0.0\% \\
+Min-variance (250d) & 200 & -- & -- & -- & 1.181 & +0.56 & -23.0\% & 2.0\% \\
+S\&P 500 (SPY) buy \& hold & 200 & -- & -- & -- & 1.624 & +1.58 & -18.8\% & nan\% \\
+\hline
+\end{tabular}
+\caption{The aggregate ideal on the 500 test days 2023-11-03 to 2025-10-31, mean over the $n$ shared portfolios, every rule on the same portfolios and days with a $0.2\%$ proportional transaction cost. The ideal of the portfolio return is $\mathcal{N}(\omega,\sigma_{I}^{2})$ against the induced $\mathcal{N}(a^{\top}\mu,a^{\top}\hat{\mat{\Sigma}} a)$; $\sigma_{I}$ is a target volatility, or the volatility of the portfolio currently held, in which case the ideal carries no user-set scale. The column mean max $a_{i}$ is the average largest weight, against $1/N\approx0.1$ for these portfolios of 8--12 stocks, and is the diagnostic the aggregate ideal was built to fix.}
+\label{tab:scalar_ideal}
+\end{table*}

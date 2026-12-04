@@ -1,0 +1,25 @@
+\begin{table*}[ht!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\hline
+benchmark & $\Delta$Sharpe & 95\% CI & $p$ & win rate & $\Delta$max DD & $p$ & $\Delta$total ret. & $p$ \\
+\hline
+Risk-Averse (RA), submitted & +0.19 & [+0.18, +0.21] & $<$0.001 & 100\% & +1.8\% & $<$0.001 & +0.127 & $<$0.001 \\
+RA, legacy softmax solver & +0.01 & [-0.06, +0.07] & 0.749 & 51\% & -3.3\% & $<$0.001 & -0.047 & 0.102 \\
+Equal-weight, rebalanced & -0.02 & [-0.09, +0.05] & 0.767 & 49\% & -3.5\% & $<$0.001 & -0.065 & 0.020 \\
+Equal-weight, buy \& hold & +0.04 & [-0.03, +0.11] & 0.205 & 56\% & -3.7\% & $<$0.001 & -0.007 & 0.839 \\
+Inverse volatility (60d) & -0.10 & [-0.16, -0.04] & 0.003 & 40\% & -3.8\% & $<$0.001 & -0.065 & 0.005 \\
+Min-variance (120d) & -0.11 & [-0.16, -0.05] & $<$0.001 & 39\% & -2.3\% & $<$0.001 & -0.005 & 0.767 \\
+Min-variance (250d) & -0.05 & [-0.10, -0.00] & 0.057 & 43\% & -2.1\% & $<$0.001 & +0.029 & 0.151 \\
+Mean-variance (120d) & +0.77 & [+0.69, +0.85] & $<$0.001 & 97\% & +12.5\% & $<$0.001 & +0.484 & $<$0.001 \\
+Mean-variance (250d) & +0.97 & [+0.90, +1.04] & $<$0.001 & 99\% & +10.2\% & $<$0.001 & +0.603 & $<$0.001 \\
+Mean-variance, cost-aware (120d) & +0.91 & [+0.85, +0.98] & $<$0.001 & 100\% & +12.5\% & $<$0.001 & +0.599 & $<$0.001 \\
+ARX-conditional mean-variance & +0.92 & [+0.82, +1.02] & $<$0.001 & 98\% & +7.4\% & $<$0.001 & +0.512 & $<$0.001 \\
+S\&P 500 (SPY) buy \& hold & +0.73 & [+0.66, +0.79] & $<$0.001 & 98\% & -1.8\% & 0.016 & +0.445 & $<$0.001 \\
+\hline
+\end{tabular}
+\caption{Paired comparison of the Risk-Averse policy against every benchmark across portfolios: mean difference of the annualised Sharpe ratio with bootstrap 95\% CI, Wilcoxon signed-rank $p$-value, fraction of portfolios in which RA is better; the same for maximum drawdown (positive = smaller drawdown) and total return.}
+\label{tab:bench_paired__bear2022}
+\end{table*}

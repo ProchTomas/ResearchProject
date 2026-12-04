@@ -1,0 +1,16 @@
+\begin{table*}[ht!]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\hline
+variant & regressors selected & setup [s] & time / step [s] & fallbacks \\
+\hline
+FPD, aggregate ideal & 72 / 136 & 2.9 & 0.06 & 0 \\
+FPD, $\mu=0.7$ & 28 / 136 & 1.8 & 0.03 & 0 \\
+Risk-Averse (RA), submitted & 72 / 136 & 3.4 & 0.13 & 0 \\
+\hline
+\end{tabular}
+\caption{Computational cost per portfolio (means): regressors kept by the structure estimation out of the full set, prior + structure estimation time, and wall time per trading day of the online loop (single core).}
+\label{tab:runtime__bear2022}
+\end{table*}

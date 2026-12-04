@@ -6,19 +6,20 @@
 \hline
 benchmark & $\Delta$Sharpe & 95\% CI & $p$ & win rate & $\Delta$max DD & $p$ & $\Delta$total ret. & $p$ \\
 \hline
-RA, legacy softmax solver & -0.29 & [-0.35, -0.22] & $<$0.001 & 28\% & +2.0\% & $<$0.001 & -0.143 & $<$0.001 \\
-Equal-weight, rebalanced & -0.32 & [-0.38, -0.26] & $<$0.001 & 26\% & +1.7\% & 0.002 & -0.159 & $<$0.001 \\
-Equal-weight, buy \& hold & -0.43 & [-0.49, -0.37] & $<$0.001 & 20\% & +3.3\% & $<$0.001 & -0.243 & $<$0.001 \\
-Inverse volatility (60d) & -0.21 & [-0.27, -0.15] & $<$0.001 & 30\% & +0.9\% & 0.029 & -0.084 & $<$0.001 \\
-Min-variance (120d) & -0.07 & [-0.13, -0.02] & 0.008 & 44\% & -0.9\% & 0.152 & -0.014 & 0.089 \\
-Min-variance (250d) & -0.22 & [-0.27, -0.16] & $<$0.001 & 34\% & -2.5\% & $<$0.001 & -0.067 & $<$0.001 \\
-Mean-variance (120d) & -0.13 & [-0.20, -0.06] & $<$0.001 & 38\% & +16.1\% & $<$0.001 & -0.164 & $<$0.001 \\
-Mean-variance (250d) & -0.35 & [-0.42, -0.27] & $<$0.001 & 24\% & +14.4\% & $<$0.001 & -0.454 & $<$0.001 \\
-Mean-variance, cost-aware (120d) & -0.22 & [-0.28, -0.15] & $<$0.001 & 34\% & +16.4\% & $<$0.001 & -0.248 & $<$0.001 \\
-ARX-conditional mean-variance & +1.17 & [+1.09, +1.25] & $<$0.001 & 100\% & +15.1\% & $<$0.001 & +0.382 & $<$0.001 \\
-S\&P 500 (SPY) buy \& hold & -1.24 & [-1.32, -1.17] & $<$0.001 & 0\% & -6.7\% & $<$0.001 & -0.511 & $<$0.001 \\
+Risk-Averse (RA), submitted & +0.34 & [+0.32, +0.36] & $<$0.001 & 100\% & +4.5\% & $<$0.001 & +0.146 & $<$0.001 \\
+RA, legacy softmax solver & +0.05 & [-0.00, +0.11] & 0.097 & 54\% & +6.4\% & $<$0.001 & +0.003 & 0.928 \\
+Equal-weight, rebalanced & +0.02 & [-0.04, +0.08] & 0.518 & 52\% & +6.1\% & $<$0.001 & -0.013 & 0.262 \\
+Equal-weight, buy \& hold & -0.09 & [-0.15, -0.03] & 0.008 & 44\% & +7.8\% & $<$0.001 & -0.097 & $<$0.001 \\
+Inverse volatility (60d) & +0.13 & [+0.08, +0.18] & $<$0.001 & 62\% & +5.4\% & $<$0.001 & +0.062 & $<$0.001 \\
+Min-variance (120d) & +0.27 & [+0.22, +0.32] & $<$0.001 & 77\% & +3.6\% & $<$0.001 & +0.133 & $<$0.001 \\
+Min-variance (250d) & +0.12 & [+0.07, +0.17] & $<$0.001 & 60\% & +1.9\% & $<$0.001 & +0.079 & $<$0.001 \\
+Mean-variance (120d) & +0.22 & [+0.15, +0.28] & $<$0.001 & 65\% & +20.6\% & $<$0.001 & -0.017 & 0.228 \\
+Mean-variance (250d) & -0.00 & [-0.07, +0.07] & 0.556 & 48\% & +18.8\% & $<$0.001 & -0.307 & $<$0.001 \\
+Mean-variance, cost-aware (120d) & +0.13 & [+0.06, +0.19] & $<$0.001 & 61\% & +20.8\% & $<$0.001 & -0.102 & $<$0.001 \\
+ARX-conditional mean-variance & +1.51 & [+1.42, +1.60] & $<$0.001 & 100\% & +19.6\% & $<$0.001 & +0.528 & $<$0.001 \\
+S\&P 500 (SPY) buy \& hold & -0.90 & [-0.97, -0.83] & $<$0.001 & 1\% & -2.2\% & 0.003 & -0.364 & $<$0.001 \\
 \hline
 \end{tabular}
-\caption{Paired comparison of the Risk-Averse policy against every benchmark across portfolios: mean difference of the annualised Sharpe ratio with bootstrap 95\% CI, Wilcoxon signed-rank $p$-value, fraction of portfolios in which RA is better; the same for maximum drawdown (positive = smaller drawdown) and total return.}
+\caption{Paired comparison of the proposed policy against every benchmark across portfolios: mean difference of the annualised Sharpe ratio with bootstrap 95\% CI, Wilcoxon signed-rank $p$-value, fraction of portfolios in which it is better; the same for maximum drawdown (positive = smaller drawdown) and total return.}
 \label{tab:bench_paired}
 \end{table*}

@@ -6,16 +6,18 @@
 \hline
 variant & regressors selected & setup [s] & time / step [s] & fallbacks \\
 \hline
-Risk-Averse (RA) & 57 / 137 & 2.6 & 0.10 & 0 \\
-RA, legacy softmax solver & 57 / 137 & 2.6 & 0.09 & 0 \\
-RA, SMALBE solver & 57 / 136 & 2.5 & 0.24 & 0 \\
-Risk-Neutral loss & 57 / 136 & 2.6 & 0.09 & 0 \\
-RA, no forgetting & 57 / 136 & 2.6 & 0.08 & 0 \\
-RA, exp. forgetting 0.99 & 57 / 136 & 2.6 & 0.08 & 0 \\
-RA, no structure est. & 136 / 136 & 0.0 & 0.37 & 0 \\
-RA, flat prior & 131 / 136 & 6.7 & 0.23 & 0 \\
-RA, horizon 5 & 57 / 136 & 2.8 & 0.04 & 0 \\
-RA, Thompson sampling & 57 / 136 & 2.8 & 0.10 & 0 \\
+FPD, aggregate ideal & 57 / 137 & 2.6 & 0.05 & 0 \\
+FPD, forecast not shrunk & 57 / 136 & 2.5 & 0.06 & 0 \\
+FPD, $D=cI$ & 57 / 136 & 2.4 & 0.05 & 0 \\
+FPD, log term kept & 57 / 136 & 2.4 & 0.05 & 0 \\
+FPD, $\sigma_I$ from the simplex & 57 / 136 & 2.4 & 0.06 & 0 \\
+FPD, no forgetting & 57 / 136 & 2.4 & 0.03 & 0 \\
+FPD, exponential forgetting & 57 / 136 & 2.4 & 0.03 & 0 \\
+FPD, no structure estimation & 136 / 136 & 0.0 & 0.17 & 0 \\
+FPD, flat prior & 131 / 136 & 5.6 & 0.17 & 0 \\
+FPD, $\mu=0.7$ & 15 / 137 & 1.7 & 0.03 & 0 \\
+FPD, $\omega^{\ast}$ in closed form & 57 / 137 & 2.6 & 0.05 & 0 \\
+Risk-Averse (RA), submitted & 57 / 137 & 2.6 & 0.10 & 0 \\
 \hline
 \end{tabular}
 \caption{Computational cost per portfolio (means): regressors kept by the structure estimation out of the full set, prior + structure estimation time, and wall time per trading day of the online loop (single core).}
