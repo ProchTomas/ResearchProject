@@ -1,0 +1,20 @@
+# experiment output: one JSON per (strategy, portfolio), about 2.7 GB for the full grid
+code/results/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# latex build products
+*.aux
+*.log
+*.out
+*.spl
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.toc

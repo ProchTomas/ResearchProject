@@ -1,0 +1,135 @@
+%% Complementary material to "Bayesian Adaptive Portfolio Optimisation Exploiting Fully Probabilistic Design".
+%% Compile after omega.tex; shares Images/ and Tables/ with the main document.
+\documentclass[final,3p,times,twocolumn]{elsarticle}
+\usepackage{amsmath}
+\usepackage{amstext}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{bm}
+\usepackage{bbold}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\sqmat}[1]{\mat{#1}^{\frac{1}{2}}}
+\newcommand{\sqmatT}[1]{\mat{#1}^{\frac{\top}{2}}}
+\newcommand{\tildemat}[1]{\tilde{\mat{#1}}}
+\newcommand{\com}[1]{{\color{blue}@@@#1@@@}}
+\newcommand{\bl}[1]{{\color{blue}#1}}
+\newcommand{\blt}[1]{\texorpdfstring{\bl{#1}}{#1}}
+
+%% S-numbering, so that references from the main text are unambiguous.
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{S\arabic{section}.\arabic{subsection}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\begin{document}
+\title{Complementary Material to\\ Bayesian Adaptive Portfolio Optimisation Exploiting Fully Probabilistic Design}
+\author[1]{Tom\'{a}\v{s} Proch\'{a}zka and Miroslav K\'{a}rn\'{y}}
+\ead{\{prochazka,school\}@utia.cas.cz}
+\affiliation[1]{organization={The Czech Academy of Sciences, Institute of Information Theory and Automation, Department of Adaptive Systems},
+            addressline={Pod Vod\'{a}renskou v\v{e}\v{z}\'{i} 1143/4},
+            city={Prague 8},
+            postcode={182 00},
+           country={Czech Republic}}
+
+\begin{abstract}
+This document complements Sec.~4 of the paper. It documents the experimental protocol in full (data, universe, dates, cost model, metrics, benchmarks, seeds), gives the end-to-end algorithm and the complete list of user-set quantities, and reports the results that the paper only summarises: the paired tests against every benchmark, the component ablation, the sensitivity to the user-set quantities, the behaviour of the elicited risk weight, the synthetic stress test, the three additional market windows and the live test. Section and equation numbers without the prefix~S refer to the paper; everything numbered S$n$ is in this document. All tables and figures are regenerated from the released code (\url{https://github.com/ProchTomas/ResearchProject}) by a single script.
+\end{abstract}
+
+\maketitle
+
+\section{Data and Universe}\label{sm:data}
+The universe is built from the S\&P~500 constituents: of the 100 members with the highest average daily return in 2021, we keep the 20 with the lowest pair-wise correlation (Fig.~\ref{fig:corr_matrix}), namely MRNA, COP, MOH, AXON, WST, EQT, AZO, DXCM, DELL, EXR, ENPH, BG, CRWD, EPAM, OXY, TGT, TSLA, CF, ANET and TSCO. Returns are simple daily returns of dividend- and split-adjusted closing prices. The screen on 2021 returns precedes the test period, but it is a screen on past performance and the resulting universe is therefore not neutral; Sec.~\ref{sm:regimes} reports the same experiments on periods before and after the screen, and every table contains the S\&P~500, so that the effect of the universe stays visible.
+
+Each experiment uses 750 trading days per portfolio: 125 days for the optimised prior (Sec.~2.1 of the paper), 125 days for the structure estimation (Sec.~2.2), and 500 test days, on which all reported metrics are computed. For the main window these are 4 November 2022 to 31 October 2025, with the test period starting on 3 November 2023. We draw 200 portfolios of 8 to 12 distinct tickers uniformly at random with \texttt{numpy} generator seed~0 (100 portfolios for the ablations, the sensitivity study and the additional windows, seed~0 as well) and run every strategy, benchmark and ablation on exactly the same portfolios and the same days, so that all comparisons are paired and none of them is affected by the sampling.
+
+The candidate regressor vector $\bar z_t$ contains 10 lagged returns of every asset of the portfolio, three differences of exponential moving averages with spans $(5,10)$, $(5,20)$ and $(1,30)$, three sines of periods 10, 30 and 90 trading days, and an intercept; for a ten-asset portfolio this makes 137 candidates. It uses returns up to $t-1$ only.
+
+\section{Costs, Metrics and Testing}\label{sm:costs}
+Every strategy starts from the uniform allocation and pays a proportional cost on the value actually traded,
+\begin{equation}
+c_t=0.002\sum_{i=1}^{N}|a_{i,t}-\tilde a_{i,t-1}|,\qquad
+\tilde a_{i,t-1}=\frac{a_{i,t-1}(1+y_{i,t-1})}{1+a_{t-1}^{\top}y_{t-1}},
+\end{equation}
+so that the drift of the weights caused by the realised returns is not charged, and wealth evolves as $W_{t+1}=W_t(1+a_t^{\top}y_t)(1-c_t)$. The same routine prices every strategy of this study, the buy-and-hold ones included.
+
+The reported metrics are the total return $W_{T}/W_0$, the annualised return and volatility of the daily net returns (252 days), the annualised Sharpe ratio with a zero risk-free rate, the maximum drawdown, the Calmar ratio, the mean daily turnover $\sum_i|a_{i,t}-\tilde a_{i,t-1}|$, and the total cost paid as a fraction of the initial wealth. Because all strategies share the portfolios, differences are formed per portfolio and tested with the Wilcoxon signed-rank test, with a bootstrap $95\%$ confidence interval ($10^4$ resamples) of the mean difference, and with the win rate, the fraction of portfolios in which our policy is the better one. The $p$-values carry no multiplicity correction and are to be read as descriptive.
+
+\section{Benchmarks}\label{sm:benchmarks}
+On identical portfolios, days and cost model we compare: equal weights rebalanced daily; equal weights bought and held; inverse volatility on a 60-day window; minimum-variance and long-only mean-variance with risk aversion~5, both with a Ledoit--Wolf shrunk covariance on 120 and 250 days, the mean-variance one also in a cost-aware version that penalises the traded value at the same fee; an ARX-conditional mean-variance, which feeds the regressors selected by our own structure estimation into a rolling ridge regression and then into the same optimiser, and so separates the information contained in $z_t$ from our Bayesian learning and from the FPD loss; and buy-and-hold of the S\&P~500 (SPY, total return), a different and much larger universe, included because practitioners use it as the reference.
+
+Table~\ref{tab:bench_mean} repeats the means of the main window with all metrics, Table~\ref{tab:bench_paired} gives the paired comparison of \bl{the proposed policy} against each benchmark on the main window, Table~\ref{tab:bench_median} the medians over the portfolios, and Fig.~\ref{fig:bench_wealth} the median wealth paths.
+
+\begin{figure}[ht!]\centering
+\includegraphics[width=\columnwidth]{Images/bench_wealth.pdf}
+\caption{Median cumulative wealth over the 200 portfolios; the band is the interquartile range of \bl{the proposed policy}. The S\&P~500 is the same for all portfolios.}
+\label{fig:bench_wealth}
+\end{figure}
+
+\input{Tables/bench_mean}
+\input{Tables/bench_paired}
+\input{Tables/bench_median}
+
+\section{End-to-End Algorithm and User-Set Quantities}\label{sm:algorithm}
+Algorithm~1 (Fig.~\ref{alg:pipeline}) summarises the complete procedure as implemented in the released code, and Table~\ref{tab:hyper} lists every user-set quantity, its role, its value and how it was chosen. One portfolio costs, on a single core and without compiled code, $2.6$\,s for the prior and for the 500-iteration genetic search over $2^{137}$ structures, which keeps 57 of the 137 candidates on average, and $0.1$\,s per trading day of the on-line loop. The whole study, about 3000 portfolio-years, ran in under two hours on 20 cores; Table~\ref{tab:runtime} reports the measured times of all variants.
+
+\input{Subsections/Algorithm_box}
+\input{Tables/runtime}
+
+\section{Component Ablation}\label{sm:ablation}
+\bl{One component of the policy of Sec.~3.1 is removed or replaced at a time, everything else identical: the point forecast passed at face value instead of through the calibration factor (15); the cost precision set to $\mat{D}=c\mat{I}$ instead of being matched to the proportional fee; the log-variance term of (22) kept instead of frozen; $\sigma^{2}_{I}$ read off the minimum reachable over $\Omega_{BE}$ instead of the minimum over the hyperplane $\mat{1}^{\top}a=1$; $\omega^{\ast}$ taken in closed form (26) instead of from the elicitation integral restricted to $\Omega_{BE}$; no forgetting ($\alpha=0$, $\beta=1$); exponential forgetting with factor $0.99$; no structure estimation, all 137 candidates kept; a flat prior ($\mat{V}_0=10^{-6}\mat{I}$, $\Delta_0=\rho+2$) in place of the optimised one; and the prior shrinkage $\mu=0.7$ instead of $0.9$. Table~\ref{tab:ablation} reports the means and Table~\ref{tab:ablation_paired} the paired tests, both on 100 portfolios. The risk-neutral loss, Thompson sampling of $\theta$ in place of the point estimate and the receding horizon $h=5$ are ablated by the released code as well.}
+
+\bl{\emph{Essential.} One component carries the result. With the forecast passed at face value instead of through (15) the Sharpe ratio falls by $0.65$ ($p<0.001$, worse in all 100 portfolios), the policy turns over $25.7\%$ of the portfolio per day, pays as much again in costs and finishes the test period where it started (total return $1.001$ against $1.272$). The calibration factor itself shows why: $\kappa_{t}$ is exactly zero on $57.1\%$ of the $10^{5}$ decision steps, its median is $0$ and its mean $0.0116$, so the record almost never supports using the forecast; Sec.~\ref{sm:omega} quantifies the forecast. Of the learning components, the structure estimation is worth $0.15$ ($p=0.005$) and holds the turnover at $1.5\%$ instead of $5.8\%$ per day.}
+
+\bl{\emph{Inert.} The design choices of Sec.~3.1 are matters of principle and their empirical price is small. Matching $\mat{D}_{t-1}$ to the proportional fee instead of setting it to $c\mat{I}$, freezing the log-variance term, and reading $\sigma^{2}_{I}$ off the hyperplane instead of the simplex each move the Sharpe ratio by at most $0.01$, and taking $\omega^{\ast}$ from the closed form (26) instead of the restricted integral moves it by $0.0003$ ($p=0.26$ over 200 portfolios), so either form may be used. Exponential forgetting is within the noise ($+0.01$, $p=0.68$).}
+
+\bl{\emph{Harmful.} The data-based forgetting of Sec.~2.3 costs $0.09$ in Sharpe ratio ($p<0.001$, better without it in $63\%$ of the portfolios) and $2.3$ points of drawdown. The reason is the same calibration factor: once the first moment leaves the loss, the only thing the learning still supplies is $\hat{\mat{\Sigma}}_{t-1}$, and discounting old records makes that covariance noisier without making it more current. Fig.~\ref{fig:bench_forgetting} shows the mechanism: the optimiser holds $\gamma$, the weight of the prior, between $0.5$ and $0.8$ on almost every day, so the statistic is pulled back towards $\mat{V}_0$ faster than the data accumulate in it. This is a negative result about one of the components of the design, and we report it as such.}
+
+\emph{A trap.} The flat prior looks like one of the best variants (Sharpe $0.72$) for a trivial reason: with $\mat{V}_0=10^{-6}\mat{I}$ the forecasts vanish, the predictive covariance is isotropic, and the constrained minimiser is exactly $1/N$; \bl{with the frozen log-variance term the allocation is the uniform one to machine precision, the largest deviation over all portfolios and days being exactly zero}. The variant is the equal-weight portfolio under another name, and we report it as such.
+
+\input{Tables/ablation_mean}
+\input{Tables/ablation_paired}
+
+\section{Sensitivity to the User-Set Quantities}\label{sm:sensitivity}
+\bl{Table~\ref{tab:sensitivity} varies the quantities the user sets on 100 portfolios and Table~\ref{tab:sensitivity_paired} tests the differences. The targeted return, the targeted risk and the cost precision are not among them: they are read off the learnt model and the transaction fee.}
+
+\bl{Two of the three that remain are inert. The forgetting prior $(\alpha_0,\beta_0)$ moves the Sharpe ratio by at most $0.03$ and the drawdown by at most $1.1$ points over the three alternatives tried. The step-size floor $\underline{\delta}$ of $\mat{D}_{t-1}$ changes nothing measurable across two orders of magnitude, $\Delta$Sharpe $0.00$ at both $10^{-4}$ and $10^{-2}$ with the turnover at $1.5\%$ and $1.6\%$ per day, so the majorisation of the proportional fee does not depend on where its floor is placed; the floor only keeps the division in $d_{i,t-1}=c/(2\max(|a_{i,t-1}-a_{i,t-2}|,\underline{\delta}))$ finite.}
+
+\bl{The prior shrinkage $\mu$ is the exception, and the adopted $0.9$ is not its best value on this window: $\mu=0.7$ keeps $14.9$ of the $137$ candidates instead of $57.1$ and gains $0.12$ in Sharpe ratio, and $\mu=0.5$ keeps $11.2$ and gains $0.16$, both with $p<0.001$; $\mu=0.95$ keeps $78.0$ and loses $0.02$ ($p=0.54$). A smaller $\mu$ makes the optimised prior tighter, the structure criterion more selective, and the resulting covariance better conditioned, which is the whole of the effect.}
+
+\bl{The gain does not survive the other windows. Run on 100 portfolios in each of the four windows of Sec.~\ref{sm:regimes}, $\mu=0.5$ gains $0.08$ through the COVID crash and $0.16$ on the main window but loses $0.23$ in the 2022 bear market and $0.07$ in 2024--2026, and $\mu=0.7$ follows the same pattern with a smaller amplitude ($+0.08$, $+0.12$, $-0.17$, $-0.04$); all eight differences have $p<0.01$. Lowering $\mu$ therefore moves performance between regimes rather than improving the design, and we keep the value fixed in advance by the $2^k$ design on 2021--2022 data, which is disjoint from every test period.}
+
+\input{Tables/sensitivity_mean}
+\input{Tables/sensitivity_paired}
+
+\section{\blt{The Targeted Return $\omega$}}\label{sm:omega}
+\bl{The elicitation (24) returns an interior maximiser at every one of the $10^{5}$ decision steps of the study, and the returned values are of the size of a daily return: $|\omega^{\ast}|\le0.028$ throughout. Their distribution is concentrated at zero, $\omega^{\ast}=0$ exactly on $57.1\%$ of the steps, negative on $21.9\%$ and positive on $21.1\%$. This is the calibration factor again: $\kappa_{t}=0$ makes $\mu_{t-1}=0$, and (26) then gives $\omega^{\ast}=0$, so the mismatch term of (22) reduces to $a^{\top}\hat{\mat{\Sigma}}a/\sigma^{2}_{I}$ and the design trades portfolio variance against transaction cost alone. The mean largest weight is $0.386$ against $1/N=0.10$, so the result is not the uniform portfolio: it is a minimum-variance allocation that is held still unless the covariance moves.}
+
+\bl{Over the test period, measured on 100 portfolios of 500 test days, the one-step predictions have the same standard deviation as the realised returns ($0.0280$ against $0.0278$), a correlation of $-0.002$ with them, a sign accuracy of $49.74\%$, and $2.035$ times the squared error of predicting zero; the rescaling that minimises their error is $\kappa^{\ast}=-0.0016$, at which the error is $0.99968$ of the error of predicting zero.} \bl{A loss that takes such a forecast at face value would trade on noise, which is why the point forecast passes through the calibration factor (15) before it enters the loss, and why the ideal charges concentration at the portfolio's own variance rather than at its precision. Sec.~\ref{sm:ablation} measures what the calibration factor is worth.}
+
+\section{Stress Tests}\label{sm:stress}
+Fig.~\ref{fig:stress_synthetic} uses ARX data with known parameters (4 assets, 6 regressors, 700 days), two one-day crashes of $-12\%$ on all assets, and a sign flip of all regression coefficients at day 550. On the crash days the data-based forgetting sets $\beta=0$ and $\gamma\approx1$: the record is discarded, the statistic reverts to the prior, and the estimation error does not move, whereas both the plain Bayesian update and exponential forgetting absorb the outlier. This is the robustness claimed in Sec.~2.3 of the paper, and it holds.
+
+The same figure shows its price. During the stationary phase the estimation error stays at its prior level ($0.72$) while the two other learners improve to $0.5$, and after the parameter change the weights return at once to their prior values and the model does not re-learn, while exponential forgetting halves the error within 150 days. The mechanism protects against outliers by not learning, which is \bl{why removing it now improves the policy in Table~\ref{tab:ablation}: the revised design depends on the learnt covariance alone, and a learner that reverts to its prior supplies a noisier one}. On real data the lower panel of Fig.~\ref{fig:bench_forgetting} shows the median drawdown around the tariff shock of 2--9 April 2025: \bl{the deepest median drawdown of the shock is $-17.1\%$ with the forgetting and $-16.4\%$ without it, so the mechanism neither helps nor hurts at the kind of event it is meant for, and the $0.09$ in Sharpe ratio that it costs over the whole period accumulates elsewhere.}
+
+\input{Subsections/Figures_stress}
+
+\section{Other Market Windows}\label{sm:regimes}
+The main window is a bull market. Table~\ref{tab:regimes} repeats the comparison on three further 500-day windows with the same universe, protocol and hyperparameters and 100 portfolios each: 2019--2020 with the COVID crash, 2021--2022 with the bear market, and September 2024 to September 2026, which lies after all data used to design and tune the method. The first two use the 20 stocks selected by the 2021 screen on periods preceding it and therefore carry its bias; the third does not.
+
+\bl{The policy stays at or below the rebalanced equal-weight portfolio in every window: $-0.57$ through the COVID crash, $-0.02$ in the 2021--2022 bear market, $+0.02$ on the main window and $-0.24$ in 2024--2026. The ranking against the classical risk-based allocations follows the regime rather than the method: the policy is ahead of 250-day minimum variance by $0.12$ and $0.15$ in the two later windows and behind it by $0.26$ and $0.05$ in the two earlier ones. Against mean variance the reversal is the sharpest, as that benchmark made $4.7\times$ in 2019--2020 and lost money in 2021--2022, while the policy keeps a drawdown smaller by $5$ to $19$ percentage points in every window. It beats the index in the bear market only ($0.96$ against $0.23$), as does every low-turnover strategy on this universe.}
+
+\input{Tables/regimes}
+
+\section{Live Test}\label{sm:live}
+The live test of 1 March to 15 April 2026 (Fig.~\ref{fig:cum_wealth_live}, Table~\ref{tab:live_metrics}) ran the pipeline on a broker feed, one portfolio, with the allocation recomputed every trading day. \bl{It was run in spring 2026 with the allocation rule as implemented at that time, not with the policy of Sec.~3.1.} It returned $2.3\%$ against $2.2\%$ for the S\&P~500 and $5.6\%$ for the equal-weight portfolio, with the largest drawdown of the three. We keep it as a demonstration that the pipeline runs end-to-end on live data, not as evidence of performance: 32 trading days cannot separate strategies whose daily returns differ by a fraction of a percent. The 2024--2026 window of Sec.~\ref{sm:regimes}, which contains those dates, gives the same ranking on 100 portfolios.
+
+\input{Subsections/Figures_live}
+
+\end{document}
